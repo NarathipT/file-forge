@@ -7,6 +7,11 @@ export type PdfResult = {
   url: string;
 };
 
+export async function getPdfPageCount(file: File): Promise<number> {
+  const doc = await PDFDocument.load(await file.arrayBuffer());
+  return doc.getPageCount();
+}
+
 function pdfBlob(bytes: Uint8Array): Blob {
   return new Blob([bytes as BlobPart], { type: "application/pdf" });
 }
@@ -70,3 +75,4 @@ export async function rotatePdf(file: File, degreeInput: number, outputName = "r
   const blob = pdfBlob(await doc.save());
   return { name: outputName, blob, url: URL.createObjectURL(blob) };
 }
+

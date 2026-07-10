@@ -15,8 +15,9 @@ FileForge is a private, browser-first image and PDF toolbox.
 
 - Convert PNG/JPG images to PDF.
 - Merge PDFs.
-- Split PDFs by page ranges such as `1, 3-5`.
-- Rotate PDFs by 90, 180, or 270 degrees.
+- Split PDFs by page ranges such as `1, 3-5`, with page-count validation and quick All/First/Last controls.
+- Rotate PDFs by 90, 180, or 270 degrees, with clear all-pages rotation status.
+- Preview the first page of input and generated PDFs in the browser.
 
 V1/V2 processing runs in the browser. Files are not uploaded to a server.
 
@@ -50,3 +51,4 @@ npm.cmd run build
 ## Deploy
 
 The app is a standard Next.js project and can be deployed to Vercel. V1/V2 do not require server-side conversion infrastructure.
+

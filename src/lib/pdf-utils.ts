@@ -34,3 +34,26 @@ export function parsePageRanges(input: string, pageCount: number): number[] {
 
   return Array.from(indexes).sort((a, b) => a - b);
 }
+
+export type PageSelectionSummary = {
+  valid: boolean;
+  selectedCount: number;
+  label: string;
+};
+
+export function summarizePageSelection(input: string, pageCount: number): PageSelectionSummary {
+  try {
+    const pages = parsePageRanges(input, pageCount);
+    return {
+      valid: true,
+      selectedCount: pages.length,
+      label: `${pages.length} of ${pageCount} pages selected`
+    };
+  } catch (error) {
+    return {
+      valid: false,
+      selectedCount: 0,
+      label: error instanceof Error ? error.message : "Invalid page range"
+    };
+  }
+}
